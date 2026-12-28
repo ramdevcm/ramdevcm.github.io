@@ -1,4 +1,4 @@
-# ramdevcm.github.io
+# ramdev.wtf
 
 Personal portfolio of Ramdev C M, Site Reliability Engineer. Plain HTML, CSS and JS: no build step.
 
