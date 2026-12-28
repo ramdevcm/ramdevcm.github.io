@@ -30,8 +30,7 @@ code,.mono{font-family:var(--mono)}
 header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 nav{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:24px;padding:0 clamp(16px,4vw,32px);height:64px}
 .logo{text-decoration:none;font:italic 600 24px/1 "Newsreader",Georgia,serif;letter-spacing:-.01em;color:var(--ink)}
-.logo span{padding:2px 8px 4px;background:linear-gradient(100deg,transparent 0 2%,var(--hl) 2% 98%,transparent 98%);border-radius:3px 6px 4px 7px;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background .2s}
-.logo:hover span{background:linear-gradient(100deg,transparent 0 2%,var(--acc) 2% 98%,transparent 98%);color:#1a0f08}
+.logo:hover{color:var(--accInk)}
 nav ul{display:flex;gap:22px;list-style:none;margin:0 0 0 auto;padding:0}
 nav ul a{text-decoration:none;color:var(--soft);font-size:15px}
 nav ul a:hover{color:var(--ink)}
