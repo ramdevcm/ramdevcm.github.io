@@ -78,3 +78,49 @@ const touch = $("touch");
 document.addEventListener("click", e => { if (touch.open && !touch.contains(e.target)) touch.open = false; });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && touch.open) { touch.open = false; touch.querySelector("summary").focus(); } });
 touch.querySelectorAll(".menu a").forEach(a => a.addEventListener("click", () => { touch.open = false; }));
+
+/* GitHub activity: contributions.json is refreshed daily by a GitHub Action */
+fetch("contributions.json").then(r => r.ok ? r.json() : Promise.reject(r.status)).then(data => {
+  const days = data.days;
+  if (!days || !days.length) return;
+  const fmt = d => new Date(d + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+  const n = x => x.toLocaleString("en-US");
+  // streaks
+  let longest = 0, run = 0;
+  days.forEach(d => { run = d.c ? run + 1 : 0; longest = Math.max(longest, run); });
+  let current = 0;
+  for (let i = days.length - 1; i >= 0; i--) {
+    if (days[i].c) current++;
+    else if (i === days.length - 1) continue; // today may not have activity yet
+    else break;
+  }
+  const best = days.reduce((a, b) => b.c > a.c ? b : a);
+  const active = days.filter(d => d.c).length;
+  $("act-title").textContent = n(data.total) + " contributions in the last year.";
+  $("act-stats").innerHTML = [
+    [n(active), "active days out of " + days.length],
+    [current + (current === 1 ? " day" : " days"), "current streak"],
+    [longest + " days", "longest streak"],
+    [n(best.c), "busiest day, " + fmt(best.d)]
+  ].map(([b, s]) => `<div><b>${b}</b><small>${s}</small></div>`).join("");
+  // grid: weeks as columns, Sunday on top, like GitHub
+  const first = new Date(days[0].d + "T00:00:00").getDay();
+  const cells = Array.from({ length: first }, () => '<i class="pad"></i>').concat(
+    days.map(d => `<i class="l${d.l | 0}" title="${d.c ? n(d.c) : "No"} contribution${d.c === 1 ? "" : "s"} on ${fmt(d.d)}"></i>`));
+  $("act-grid").innerHTML = cells.join("");
+  // month labels over the week where each month starts
+  const weeks = Math.ceil(cells.length / 7);
+  const labels = Array(weeks).fill("");
+  let lastMonth = -1;
+  days.forEach((d, i) => {
+    const dt = new Date(d.d + "T00:00:00"), w = Math.floor((i + first) / 7);
+    if (dt.getMonth() !== lastMonth) {
+      lastMonth = dt.getMonth();
+      // skip a label squeezed into the very first or last column
+      if (w > 0 && w < weeks - 1) labels[w] = dt.toLocaleDateString("en-GB", { month: "short" });
+    }
+  });
+  $("act-months").innerHTML = labels.map(l => `<span>${l}</span>`).join("");
+  const sc = $("act-scroll");
+  requestAnimationFrame(() => { sc.scrollLeft = sc.scrollWidth; });
+}).catch(() => { $("activity").hidden = true; });
