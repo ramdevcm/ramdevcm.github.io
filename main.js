@@ -72,3 +72,9 @@ const hexes=Array.from({length:50},(_,i)=>{
   return `<polygon points="${pts}" class="${cls}" style="animation-delay:${(i%7)*0.35}s"/>`;
 });
 $("hex").innerHTML=hexes.join("");
+
+/* Get in touch dropdown: close on outside click, Escape, or after choosing */
+const touch = $("touch");
+document.addEventListener("click", e => { if (touch.open && !touch.contains(e.target)) touch.open = false; });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && touch.open) { touch.open = false; touch.querySelector("summary").focus(); } });
+touch.querySelectorAll(".menu a").forEach(a => a.addEventListener("click", () => { touch.open = false; }));

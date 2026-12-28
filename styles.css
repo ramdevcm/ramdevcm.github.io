@@ -35,9 +35,19 @@ nav ul{display:flex;gap:22px;list-style:none;margin:0 0 0 auto;padding:0}
 nav ul a{text-decoration:none;color:var(--soft);font-size:15px}
 nav ul a:hover{color:var(--ink)}
 nav .btn{min-height:38px;padding:0 14px;font-size:14px}
-nav ul+.navcv{margin-left:4px}
-@media(max-width:760px){nav ul{display:none}nav .navcv{margin-left:auto}}
-@media(max-width:420px){nav .navcv{display:none}nav .btn{margin-left:auto}}
+.touch{position:relative}
+.touch summary{list-style:none;user-select:none}
+.touch summary::-webkit-details-marker{display:none}
+.touch summary svg{width:14px;height:14px;transition:transform .2s}
+.touch[open] summary svg{transform:rotate(180deg)}
+.touch[open] summary{background:var(--acc);border-color:var(--acc);color:#1a0f08}
+.menu{position:absolute;right:0;top:calc(100% + 10px);min-width:270px;display:grid;gap:2px;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 24px 48px -20px color-mix(in srgb,var(--deep) 45%,transparent);z-index:30}
+.menu a{display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 10px;border-radius:10px;text-decoration:none}
+.menu a:hover,.menu a:focus-visible{background:var(--faint);outline:none}
+.menu i{flex:none;width:34px;height:34px;border-radius:9px;background:var(--deep);color:var(--acc);display:grid;place-items:center;font:500 12px var(--mono);font-style:normal}
+.menu b{display:block;font-weight:600;font-size:15px;line-height:1.2}
+.menu small{color:var(--soft);font-size:13px}
+@media(max-width:760px){nav ul{display:none}.touch{margin-left:auto}}
 
 /* hero */
 .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:center;
