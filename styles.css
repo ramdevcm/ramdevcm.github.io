@@ -1,7 +1,7 @@
 :root{color-scheme:light dark;
 --bg:light-dark(#fcfcfb,#0f0c18);--ink:light-dark(#17151c,#efecf5);--soft:light-dark(#5d5868,#aaa3bb);
 --line:light-dark(#e7e4ec,#2a2340);--panel:light-dark(#ffffff,#171226);--faint:light-dark(#f6f4f9,#140f22);
---deep:#18122b;--deep2:#2a2045;--acc:#ff6b3d;--accInk:light-dark(#d9461b,#ff7a50);--mist:#e6e1f0;
+--deep:#18122b;--deep2:#2a2045;--acc:#ff6b3d;--accInk:light-dark(#d9461b,#ff7a50);--mist:#e6e1f0;--hl:light-dark(#ffd3c2,#6a2f24);
 --sans:"Instrument Sans",ui-sans-serif,system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -29,8 +29,9 @@ code,.mono{font-family:var(--mono)}
 /* nav */
 header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 nav{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:24px;padding:0 clamp(16px,4vw,32px);height:64px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:600;text-decoration:none;font-size:17px}
-.logo i{width:30px;height:30px;border-radius:8px;background:var(--deep);color:var(--acc);display:grid;place-items:center;font:500 12px var(--mono);font-style:normal}
+.logo{text-decoration:none;font:italic 600 24px/1 "Newsreader",Georgia,serif;letter-spacing:-.01em;color:var(--ink)}
+.logo span{padding:2px 8px 4px;background:linear-gradient(100deg,transparent 0 2%,var(--hl) 2% 98%,transparent 98%);border-radius:3px 6px 4px 7px;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background .2s}
+.logo:hover span{background:linear-gradient(100deg,transparent 0 2%,var(--acc) 2% 98%,transparent 98%);color:#1a0f08}
 nav ul{display:flex;gap:22px;list-style:none;margin:0 0 0 auto;padding:0}
 nav ul a{text-decoration:none;color:var(--soft);font-size:15px}
 nav ul a:hover{color:var(--ink)}
