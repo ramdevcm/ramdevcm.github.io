@@ -127,3 +127,6 @@ fetch("contributions.json").then(r => r.ok ? r.json() : Promise.reject(r.status)
 
 // waving portrait: play only for people who haven't asked for reduced motion
 {const v=document.querySelector('.portrait .wave');if(v){if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();}else{v.play().catch(()=>{});}}}
+
+// footer clock: current time in Bengaluru
+{const t=document.getElementById('ist');if(t){const f=new Intl.DateTimeFormat('en-IN',{hour:'numeric',minute:'2-digit',hour12:true,timeZone:'Asia/Kolkata'});const tick=()=>{t.textContent=f.format(new Date()).toUpperCase()+' IST'};tick();setInterval(tick,30000);}}
