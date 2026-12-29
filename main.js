@@ -34,13 +34,13 @@ $("bento").innerHTML = projects.map(([t,k,d,s,w,x])=>
   `<article class="${w?'wide':''}"><span class="tag"><span>${k}</span></span><h3>${t}</h3>${x||''}<p>${d}</p><div class="stack">${s.map(v=>`<span>${v}</span>`).join('')}</div></article>`).join('');
 
 const beyond = [
-  ["Greenink.pro · Mentor","Jul 2021 – Sep 2024","Mentored college students in batches of 21 through hands-on SRE/DevOps training, built learning modules and gave career guidance; supported consulting on strategy and implementation."],
+  ["Greenink.pro · Mentor","Jul 2021 – Sep 2024","Mentored college students in batches of 21 through hands-on SRE/DevOps training, built learning modules and gave career guidance; supported consulting on strategy and implementation.","https://greenink.pro/"],
   ["Bluelearn · Mentor","Feb – Jun 2024","Mentored professionals with 10+ years of experience in Kubernetes, Docker, AWS and container orchestration; worked with the co-founders on community engagement."],
   ["Nammamess.in · Co-founder","Sep – Dec 2023","Built a healthy food delivery startup from the ground up and received investor feedback from Zerodha."],
   ["ACM, VJEC · Developer","Aug 2018 – Jul 2022","Built Sync VJ, a Play Store app used by all 60+ staff, and the VJSOFT website (10,000+ users, data on 300,000+ people), plus ACM and ACM-W sites."],
-  ["B.Tech, Computer Science","2018 – 2022","Vimal Jyothi Engineering College, Kannur, Kerala · CGPA 8.3"]
+  ["B.Tech, Computer Science","2018 – 2022","Vimal Jyothi Engineering College, Kannur, Kerala · CGPA 8.3","https://vjec.ac.in/"]
 ];
-$("beyond").innerHTML = beyond.map(([a,b,c])=>`<div><b>${a}</b><span class="tag">${b}</span><p>${c}</p></div>`).join('');
+$("beyond").innerHTML = beyond.map(([a,b,c,u])=>`<div><b>${u?`<a class="co" href="${u}" target="_blank" rel="noopener">${a}</a>`:a}</b><span class="tag">${b}</span><p>${c}</p></div>`).join('');
 
 const skills = [
   ["AWS","EKS, EC2, VPC, S3, RDS, Aurora, Lambda, IAM, Route53, ELB, ElastiCache, CloudWatch, Kinesis, OpenSearch, Redshift, Glue, Athena, MSK, WAF"],
@@ -71,7 +71,7 @@ const hexes=Array.from({length:50},(_,i)=>{
   const cls=[AG.includes(i)?"ag":"",ON.includes(i)?"on":""].join(" ").trim();
   return `<polygon points="${pts}" class="${cls}" style="animation-delay:${(i%7)*0.35}s"/>`;
 });
-$("hex").innerHTML=hexes.join("");
+if ($("hex")) $("hex").innerHTML=hexes.join("");
 
 /* Get in touch dropdown: close on outside click, Escape, or after choosing */
 const touch = $("touch");
@@ -124,3 +124,6 @@ fetch("contributions.json").then(r => r.ok ? r.json() : Promise.reject(r.status)
   const sc = $("act-scroll");
   requestAnimationFrame(() => { sc.scrollLeft = sc.scrollWidth; });
 }).catch(() => { $("activity").hidden = true; });
+
+// waving portrait: play only for people who haven't asked for reduced motion
+{const v=document.querySelector('.portrait .wave');if(v){if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();}else{v.play().catch(()=>{});}}}
